@@ -89,7 +89,7 @@ For a complete working example with full configuration and management endpoints,
 Utilize Durable Objects for stateful data persistence directly within your Cloudflare Workers. This is useful for applications requiring low-latency access to state associated with specific objects or instances.
 
 **Important:**
-*   **Transactions are disabled** for Durable Objects. All queries are committed immediately, and rollbacks are not available.
+*   **`transaction.atomic()` runs in a storage transaction**, with rollback and savepoints. On Python 3.12 Workers, transactions are disabled.
 *   Durable Objects offer a unique model for state. Understand its consistency and scalability characteristics before implementing.
 
 **Configuration:**
@@ -610,7 +610,8 @@ Each template includes:
     *   A number of Django ORM features, particularly those relying on specific SQL functions (e.g., some used by the Django Admin), may not work as expected or at all. Django Admin functionality will be limited.
     *   Always refer to the official [Django limitations for SQLite databases](https://docs.djangoproject.com/en/stable/ref/databases/#sqlite-notes), as D1 is SQLite-compatible but has its own serverless characteristics.
 *   **Durable Objects:**
-    *   **Transactions are disabled.** All queries are final, and rollbacks are not available.
+    *   **An open transaction blocks its object.** Other requests to the object wait until the `atomic()` block ends, and the runtime resets the object if that takes longer than 30 seconds. Avoid slow calls inside `atomic()`, and do not `yield` from a streaming response inside it.
+    *   `transaction.set_autocommit(False)` is not supported.
     *   While powerful for stateful serverless applications, ensure you understand the consistency model and potential data storage costs associated with Durable Objects.
 
 ## Contributing

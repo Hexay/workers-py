@@ -72,6 +72,9 @@ if not django.conf.settings.configured:
 django.setup()
 
 from _do_orm_app import urlpatterns as do_orm_urlpatterns  # noqa: E402
+from _do_transaction_app import (  # noqa: E402
+    urlpatterns as do_transaction_urlpatterns,
+)
 
 from django_cf import DjangoCF  # noqa: E402
 
@@ -133,6 +136,7 @@ urlpatterns = [
     path("django/body/", _django_body_view),
     path("django/headers/", _django_headers_view),
     *do_orm_urlpatterns,
+    *do_transaction_urlpatterns,
 ]
 
 

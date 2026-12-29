@@ -27,10 +27,10 @@ class DjangoCFDurableObject:
 
         from django_cf.db.backends.do.storage import set_storage
 
-        set_storage(self.ctx.storage.sql)
+        set_storage(self.ctx.storage)
 
     async def fetch(self, request):
         from django_cf.db.backends.do.storage import request_storage
 
-        request_storage.set(self.ctx.storage.sql)
+        request_storage.set(self.ctx.storage)
         return await handle_wsgi(request, self.get_app(), self.env)

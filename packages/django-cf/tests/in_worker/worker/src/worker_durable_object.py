@@ -17,7 +17,7 @@ class TestDurableObject(DjangoCFDurableObject, DurableObject):
 
     @property
     def database(self):
-        request_storage.set(self.ctx.storage.sql)
+        request_storage.set(self.ctx.storage)
         return connections["do"]
 
     async def create_orm_table(self):
